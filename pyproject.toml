@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asset-intelligence-mcp"
+version = "1.1.0"
+description = "Search, check, download and import 3D assets via MCP"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.25,<2",
+    "httpx>=0.28,<1",
+    "tomlkit>=0.13,<1",
+    "pywin32>=310; sys_platform == 'win32'",
+    "keyring>=25,<26; sys_platform == 'darwin' or sys_platform == 'linux'",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+asset-intelligence-mcp = "asset_intelligence.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls live services or Blender with explicit opt-in"]
+
